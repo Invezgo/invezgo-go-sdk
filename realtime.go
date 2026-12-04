@@ -37,13 +37,17 @@ type RealtimeTrade struct {
 	// ID is the exchange trade ID (a string: it exceeds the JavaScript safe integer).
 	ID string `json:"id"`
 	// Time is HHMMSS (WIB).
-	Time   string  `json:"time"`
-	Code   string  `json:"code"`
-	Price  float64 `json:"price"`
-	Lot    int64   `json:"lot"`
+	Time string `json:"time"`
+	Code string `json:"code"`
+	// Board is "RG" (regular), "NG" (negotiated) or "TN" (cash).
+	Board string  `json:"board"`
+	Price float64 `json:"price"`
+	// Lot is the volume in lots; fractional NG volume is rounded.
+	Lot int64 `json:"lot"`
+	// Value is Rupiah: price x lot x 100, from the unrounded volume.
 	Value  int64   `json:"value"`
 	Change float64 `json:"change"`
-	// Side is "buy" (HAKA) or "sell" (HAKI).
+	// Side is "buy" (HAKA) or "sell" (HAKI); empty on NG and TN, which have no aggressor.
 	Side string `json:"side"`
 }
 

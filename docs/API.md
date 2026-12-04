@@ -212,7 +212,7 @@ Get realtime/historical running trade transaction data for a specific stock code
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `code (path)` | `string` | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `params.Page` | `*int64` | no | `1` | Nomor halaman, dimulai dari 1. Default: 1. Range: 1..-. |
 | `params.Limit` | `*int64` | no | `50` | Jumlah transaksi per halaman. Default: 50. Range: 1..500. |
 | `params.Type` | `*StockRunningTradeType` | no | `ALL` | Sisi transaksi: `BUY` = match di harga offer (inisiatif beli), `SELL` = match di harga bid (inisiatif jual), `ALL` = seluruh transaksi. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. One of: ALL, BUY, SELL. Default: ALL. |
@@ -356,20 +356,20 @@ Returns: `[]IndexChartItem`
 
 ### GetMultiTimeChart
 
-**Stock/Index Multi Timeframe Chart** — `GET /analysis/chart/multi-time/{code}` — cache: **realtime**
+**Stock Multi Timeframe Chart** — `GET /analysis/chart/multi-time/{code}` — cache: **realtime**
 
 ```go
 func (s *AnalysisService) GetMultiTimeChart(ctx context.Context, code string, params MultiTimeChartParams) ([]MultiTimeChartItem, error)
 ```
 
-Get multi-timeframe chart data for stocks or indexes.
+Get multi-timeframe chart data for stocks.
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `code (path)` | `string` | yes |  | Kode saham (mis. `BBCA`) atau kode indeks (mis. `COMPOSITE`). Daftar kode tersedia di `/analysis/list/stock` dan `/analysis/list/index`. |
+| `code (path)` | `string` | yes |  | Kode saham (mis. `BBCA`). Daftar kode tersedia di `/analysis/list/stock`. |
 | `params.From` | `string` | yes |  | Tanggal awal periode (`YYYY-MM-DD`). Harus lebih kecil atau sama dengan `to`. Batas data historis mengikuti `timeframe`. |
 | `params.To` | `string` | yes |  | Tanggal akhir periode (`YYYY-MM-DD`). Harus lebih besar atau sama dengan `from`. |
-| `params.Timeframe` | `*MultiTimeChartTimeframe` | no | `D` | Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 3 bulan, `5` = 6 bulan, `15` = 12 bulan, lainnya 24 bulan. Opsional, default `D`; harus huruf kapital. One of: 1, 5, 15, 30, 60, D, W, M. Default: D. |
+| `params.Timeframe` | `*MultiTimeChartTimeframe` | no | `D` | Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 1 bulan, `5` = 2 bulan, `15` = 4 bulan, `30` = 6 bulan, `60` = 12 bulan, `D`/`W`/`M` = 24 bulan. Opsional, default `D`; harus huruf kapital. One of: 1, 5, 15, 30, 60, D, W, M. Default: D. |
 
 Returns: `[]MultiTimeChartItem`
 
@@ -386,7 +386,7 @@ Get large aggressive orders for one trading day: trades are grouped by the aggre
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `code (path)` | `string` | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 Returns: `*LargeOrdersResponse`
 
@@ -403,7 +403,7 @@ Get the brokers behind the trades of one time window (e.g. one candle) on a trad
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `code (path)` | `string` | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `params.Timefrom` | `string` | yes |  | Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`). |
 | `params.Timeto` | `string` | yes |  | Akhir jendela waktu inklusif (`HH:MM` atau `HH:MM:SS`, WIB). Harus berakhir di detik `:59`, tidak lebih awal dari `timefrom`, dan maksimal 1 jam dari `timefrom`. |
 
@@ -422,7 +422,7 @@ Get the footprint of one trading day: traded volume per minute per price, split 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `code (path)` | `string` | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 Returns: `*FootprintResponse`
 
@@ -844,7 +844,7 @@ Get momentum chart data for real-time transaction analysis with HAKA HAKI detail
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `code (path)` | `string` | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `params.Range` | `int64` | yes |  | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Range: 1..365. |
 | `params.Scope` | `MomentumChartScope` | yes |  | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. One of: value, volume. |
 
@@ -863,7 +863,7 @@ Get intraday inventory chart data for transaction analysis with broker activity 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `code (path)` | `string` | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `params.Range` | `int64` | yes |  | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Range: 1..365. |
 | `params.Type` | `IntradayInventoryChartType` | yes |  | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. One of: value, volume. |
 | `params.Total` | `int64` | yes |  | Jumlah broker teratas yang ditampilkan. Range: 1..100. |
@@ -887,7 +887,7 @@ Get sankey chart data for crossing transaction visualization with broker flow de
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `code (path)` | `string` | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `params.Type` | `SankeyChartType` | yes |  | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. One of: value, volume. |
 | `params.Buyer` | `SankeyChartBuyer` | yes |  | Jenis investor di sisi pembeli: `ALL` = seluruh investor, `F` = asing, `D` = domestik. One of: ALL, F, D. |
 | `params.Seller` | `SankeyChartSeller` | yes |  | Jenis investor di sisi penjual: `ALL` = seluruh investor, `F` = asing, `D` = domestik. One of: ALL, F, D. |
@@ -908,7 +908,7 @@ Get daily stock trading price transaction table with volume and frequency detail
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `code (path)` | `string` | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 Returns: `[]PriceTableItem`
 
@@ -925,8 +925,8 @@ Get daily stock trading time transaction table with HAKA/HAKI volume (lots) and 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `code (path)` | `string` | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
-| `params.Range` | `int64` | yes |  | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Range: 1..365. |
+| `params.Date` | `string` | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
+| `params.Range` | `int64` | yes |  | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Range: 1..60. |
 
 Returns: `[]TimeTableItem`
 

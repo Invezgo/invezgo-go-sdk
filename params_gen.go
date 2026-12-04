@@ -1012,7 +1012,7 @@ func (p *TopRitelParams) values() url.Values {
 
 // StockRunningTradeParams holds the query parameters of Analysis.GetStockRunningTrade. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type StockRunningTradeParams struct {
-	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Required.
+	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Required.
 	Date string
 	// Nomor halaman, dimulai dari 1. Default: 1. Range: 1..-.
 	Page *int64
@@ -1238,7 +1238,7 @@ type MultiTimeChartParams struct {
 	From string
 	// Tanggal akhir periode (`YYYY-MM-DD`). Harus lebih besar atau sama dengan `from`. Required.
 	To string
-	// Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 3 bulan, `5` = 6 bulan, `15` = 12 bulan, lainnya 24 bulan. Opsional, default `D`; harus huruf kapital. One of: 1, 5, 15, 30, 60, D, W, M. Default: D.
+	// Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 1 bulan, `5` = 2 bulan, `15` = 4 bulan, `30` = 6 bulan, `60` = 12 bulan, `D`/`W`/`M` = 24 bulan. Opsional, default `D`; harus huruf kapital. One of: 1, 5, 15, 30, 60, D, W, M. Default: D.
 	Timeframe *MultiTimeChartTimeframe
 }
 
@@ -1258,7 +1258,7 @@ func (p *MultiTimeChartParams) values() url.Values {
 
 // LargeOrdersParams holds the query parameters of Analysis.GetLargeOrders. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type LargeOrdersParams struct {
-	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Required.
+	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Required.
 	Date string
 }
 
@@ -1273,7 +1273,7 @@ func (p *LargeOrdersParams) values() url.Values {
 
 // CandleBrokersParams holds the query parameters of Analysis.GetCandleBrokers. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type CandleBrokersParams struct {
-	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Required.
+	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Required.
 	Date string
 	// Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`). Required.
 	Timefrom string
@@ -1294,7 +1294,7 @@ func (p *CandleBrokersParams) values() url.Values {
 
 // FootprintParams holds the query parameters of Analysis.GetFootprint. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type FootprintParams struct {
-	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Required.
+	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Required.
 	Date string
 }
 
@@ -1840,7 +1840,7 @@ func (p *InventoryBrokerChartParams) values() url.Values {
 
 // MomentumChartParams holds the query parameters of Analysis.GetMomentumChart. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type MomentumChartParams struct {
-	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Required.
+	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Required.
 	Date string
 	// Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Range: 1..365. Required.
 	Range int64
@@ -1861,7 +1861,7 @@ func (p *MomentumChartParams) values() url.Values {
 
 // IntradayInventoryChartParams holds the query parameters of Analysis.GetIntradayInventoryChart. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type IntradayInventoryChartParams struct {
-	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Required.
+	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Required.
 	Date string
 	// Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Range: 1..365. Required.
 	Range int64
@@ -1900,7 +1900,7 @@ func (p *IntradayInventoryChartParams) values() url.Values {
 
 // SankeyChartParams holds the query parameters of Analysis.GetSankeyChart. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type SankeyChartParams struct {
-	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Required.
+	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Required.
 	Date string
 	// Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. One of: value, volume. Required.
 	Type SankeyChartType
@@ -1927,7 +1927,7 @@ func (p *SankeyChartParams) values() url.Values {
 
 // PriceTableParams holds the query parameters of Analysis.GetPriceTable. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type PriceTableParams struct {
-	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Required.
+	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Required.
 	Date string
 }
 
@@ -1942,9 +1942,9 @@ func (p *PriceTableParams) values() url.Values {
 
 // TimeTableParams holds the query parameters of Analysis.GetTimeTable. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type TimeTableParams struct {
-	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Required.
+	// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Required.
 	Date string
-	// Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Range: 1..365. Required.
+	// Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Range: 1..60. Required.
 	Range int64
 }
 

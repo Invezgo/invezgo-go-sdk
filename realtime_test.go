@@ -90,7 +90,7 @@ func TestRealtimeReplaysQueuedSubscriptionsAndDecodes(t *testing.T) {
 			t.Errorf("index replay %s, want %s", got, want)
 		}
 		wsSend(c, `{"type":"subscribed","channel":"trades","codes":"*","min_lot":0,"min_value":0}`)
-		wsSend(c, `{"type":"trades","ts":1793240653184,"data":[{"id":"202610290000255958","time":"092413","code":"ISAT","price":1465.0,"lot":9,"value":1318500,"change":-105.0,"side":"buy"}]}`)
+		wsSend(c, `{"type":"trades","ts":1793240653184,"data":[{"id":"202610290000255958","time":"092413","code":"ISAT","board":"RG","price":1465.0,"lot":9,"value":1318500,"change":-105.0,"side":"buy"},{"id":"202612040000552146","time":"110430","code":"BBCA","board":"NG","price":5975.0,"lot":56,"value":33460000,"change":0.0,"side":null}]}`)
 		wsSend(c, `{"type":"orderbook","code":"BBCA","side":"bid","levels":[[9875,120],{"p":9850}],"seq":null}`)
 		wsSend(c, `{"type":"stock","code":"BBCA","last":5650.0,"prev":5550.0,"open":null,"change_pct":1.8,"volume":114428700,"iev":7927800,"time":"110436","seq":4408664}`)
 		wsSend(c, `{"type":"index","code":"Investor33","last":5221.553,"change_pct":1.462,"volume":20865566335,"time":"110512"}`)
@@ -158,6 +158,9 @@ func TestRealtimeReplaysQueuedSubscriptionsAndDecodes(t *testing.T) {
 	tr := trades.Data[0]
 	if trades.TS != 1793240653184 || tr.ID != "202610290000255958" || tr.Price != 1465 || tr.Lot != 9 || tr.Value != 1318500 || tr.Side != "buy" {
 		t.Errorf("trade %+v", trades)
+	}
+	if ng := trades.Data[1]; tr.Board != "RG" || ng.Board != "NG" || ng.Side != "" {
+		t.Errorf("boards %+v", trades)
 	}
 	if book.Code != "BBCA" || book.Side != "bid" || len(book.Levels) != 2 || book.Seq != nil {
 		t.Errorf("orderbook %+v", book)

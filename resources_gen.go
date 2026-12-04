@@ -408,6 +408,8 @@ func (s *AnalysisService) GetTopRitel(ctx context.Context, params TopRitelParams
 //   - type: Action type based on the aggressor order (BUY, SELL, or UNKNOWN)
 //   - avg_price: Average price (Rupiah); equals price when unavailable
 //
+// # Limited to data for the last 3 months
+//
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
 //
@@ -646,9 +648,9 @@ func (s *AnalysisService) GetIndexChart(ctx context.Context, code string, params
 	return out, err
 }
 
-// GetMultiTimeChart — Stock/Index Multi Timeframe Chart.
+// GetMultiTimeChart — Stock Multi Timeframe Chart.
 //
-// Get multi-timeframe chart data for stocks or indexes.
+// Get multi-timeframe chart data for stocks.
 //
 // Response:
 // - date: Candle start time (WIB (UTC+7) DateTime, e.g. 2026-10-16T09:01:00.000Z = 16 Oct 2026 09:01 WIB; the Z suffix does not mean UTC, do not convert the time zone)
@@ -660,7 +662,6 @@ func (s *AnalysisService) GetIndexChart(ctx context.Context, code string, params
 //
 // Supports:
 // - Stocks (e.g., BBCA, BBRI, TLKM)
-// - Indexes (e.g., COMPOSITE, LQ45, IDX30)
 //
 // Available Timeframes & Limitations:
 // - 1: 1 minute (Limitation: Last 3 Months)
@@ -681,7 +682,7 @@ func (s *AnalysisService) GetIndexChart(ctx context.Context, code string, params
 // - When no data is available, the response is an empty array
 //
 // Path parameters:
-//   - code: Kode saham (mis. `BBCA`) atau kode indeks (mis. `COMPOSITE`). Daftar kode tersedia di `/analysis/list/stock` dan `/analysis/list/index`. Required.
+//   - code: Kode saham (mis. `BBCA`). Daftar kode tersedia di `/analysis/list/stock`. Required.
 //
 // HTTP: GET /analysis/chart/multi-time/{code} (cache: realtime TTL).
 // See https://invezgo.com/id/chart/BBCA
@@ -710,8 +711,7 @@ func (s *AnalysisService) GetMultiTimeChart(ctx context.Context, code string, pa
 //
 // Update: Real-time
 //
-// Limited to data for the last 2 years
-// Initial Data: 2010-01-01 [ENTERPRISE]
+// # Limited to data for the last 3 months
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
@@ -743,8 +743,7 @@ func (s *AnalysisService) GetLargeOrders(ctx context.Context, code string, param
 //
 // Update: Real-time
 //
-// Limited to data for the last 2 years
-// Initial Data: 2010-01-01 [ENTERPRISE]
+// # Limited to data for the last 3 months
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
@@ -775,8 +774,7 @@ func (s *AnalysisService) GetCandleBrokers(ctx context.Context, code string, par
 //
 // Update: Real-time
 //
-// Limited to data for the last 2 years
-// Initial Data: 2010-01-01 [ENTERPRISE]
+// # Limited to data for the last 3 months
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
@@ -1623,8 +1621,7 @@ func (s *AnalysisService) GetInventoryBrokerChart(ctx context.Context, code stri
 //
 // Update: Real-time
 //
-// Limited to data for the last 2 years
-// Initial Data: 2010-01-01 [ENTERPRISE]
+// # Limited to data for the last 3 months
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
@@ -1659,8 +1656,7 @@ func (s *AnalysisService) GetMomentumChart(ctx context.Context, code string, par
 //
 // Update: End of Day (EOD) every day at 18:00 WIB
 //
-// Limited to data for the last 2 years
-// Initial Data: Past 2 months [ENTERPRISE]
+// # Limited to data for the last 3 months
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
@@ -1688,8 +1684,7 @@ func (s *AnalysisService) GetIntradayInventoryChart(ctx context.Context, code st
 //
 // Update: End of Day (EOD) every day at 18:00 WIB
 //
-// Limited to data for the last 2 years
-// Initial Data: Past 2 months [ENTERPRISE]
+// # Limited to data for the last 3 months
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
@@ -1715,8 +1710,7 @@ func (s *AnalysisService) GetSankeyChart(ctx context.Context, code string, param
 //
 // Update: Real-time
 //
-// Limited to data for the last 2 years
-// Initial Data: Past 2 months [ENTERPRISE]
+// # Limited to data for the last 3 months
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
@@ -1742,8 +1736,7 @@ func (s *AnalysisService) GetPriceTable(ctx context.Context, code string, params
 //
 // Update: Real-time
 //
-// Limited to data for the last 2 years
-// Initial Data: Past 2 months [ENTERPRISE]
+// # Limited to data for the last 3 months
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
