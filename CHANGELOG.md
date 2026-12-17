@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## v2.6.0
+
+### Added
+- News and disclosure: optional `NewsParams.From` / `NewsParams.To` and `DisclosureParams.From` / `DisclosureParams.To` (`YYYY-MM-DD`, WIB, inclusive) to filter by date range, up to 2 years back.
+
+### Removed
+- Financial statement, financial statement chart, keystat, keystat chart and flow of funds: the `Q4` constants (`FinancialStatementTypeQ4`, `FinancialStatementChartTypeQ4`, `KeystatTypeQ4`, `KeystatChartTypeQ4`, `FlowOfFundsTypeQ4`). The API supports `FY`, `Q` and `Q1`–`Q3` only.
+
+### Changed
+- Regenerated from the latest OpenAPI spec. Documentation only:
+  - Financial statement, keystat and their charts: `limit` defaults to 2 for `FY` and `Q1`–`Q3` (max 2, last 2 years); `type=Q` keeps default and max 8.
+  - Running trade: `limit` allows up to 1000 rows per page (was 500); today's complete data is available from 18:00 WIB.
+  - Shareholder KSEI, shareholder classification and free float: `range` is at most 24 months (was 36).
+  - Price seasonality: `range` is effectively capped at 2 years.
+  - News, disclosure, suspend, UMA, calendar and broker/stock summaries: data is limited to the last 2 years.
+- Realtime endpoints are now marked with an OpenAPI badge instead of a `[REALTIME]` summary prefix; their cache tier is unchanged.
+
 ## v2.5.0
 
 ### Added

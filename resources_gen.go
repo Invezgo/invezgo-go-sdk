@@ -138,6 +138,8 @@ func (s *AnalysisService) GetIndexList(ctx context.Context) ([]IndexListItem, er
 //
 // Update: Every time there is a UMA announcement from the Indonesia Stock Exchange
 //
+// # Limited to data for the last 2 years
+//
 // HTTP: GET /analysis/uma (cache: default TTL).
 func (s *AnalysisService) GetUma(ctx context.Context, params *UmaParams) (*UmaResponse, error) {
 	var out *UmaResponse
@@ -160,6 +162,8 @@ func (s *AnalysisService) GetUma(ctx context.Context, params *UmaParams) (*UmaRe
 //   - active: true while the suspension is still in effect (end_date is null)
 //
 // Update: Every time there is a suspension or suspension-lift announcement from the Indonesia Stock Exchange
+//
+// Limited to data for the last 2 years (suspensions still active or ended within the last 2 years are included)
 //
 // HTTP: GET /analysis/suspend (cache: default TTL).
 func (s *AnalysisService) GetSuspend(ctx context.Context, params *SuspendParams) (*SuspendResponse, error) {
@@ -407,6 +411,8 @@ func (s *AnalysisService) GetTopRitel(ctx context.Context, params TopRitelParams
 //   - seller_dom: Seller investor type (D = domestic, F = foreign)
 //   - type: Action type based on the aggressor order (BUY, SELL, or UNKNOWN)
 //   - avg_price: Average price (Rupiah); equals price when unavailable
+//
+// Today's complete running trade data is available from 18:00 WIB
 //
 // # Limited to data for the last 3 months
 //
@@ -1282,7 +1288,7 @@ func (s *AnalysisService) GetFreeFloat(ctx context.Context, code string, params 
 // Update: End of Day (EOD) every day at 18:00 WIB
 //
 // Limited to data for the last 2 years
-// Initial Data: 2016-01-01 [ENTERPRISE]
+// Initial Data: 2010-01-01 [ENTERPRISE]
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
@@ -1316,7 +1322,7 @@ func (s *AnalysisService) GetSummaryStock(ctx context.Context, code string, para
 // Update: End of Day (EOD) every day at 18:00 WIB
 //
 // Limited to data for the last 2 years
-// Initial Data: 2016-01-01 [ENTERPRISE]
+// Initial Data: 2010-01-01 [ENTERPRISE]
 //
 // Path parameters:
 //   - code: Kode broker anggota bursa (2 huruf), mis. `AK`. Dapat berisi beberapa kode yang dipisahkan koma, mis. `AK,BK,YP`. Daftar broker tersedia di `/analysis/list/broker`. Kode yang tidak terdiri dari 2 karakter akan diabaikan. Required.
@@ -1438,7 +1444,7 @@ func (s *AnalysisService) GetSectorRotation(ctx context.Context, params SectorRo
 // Update: End of Day (EOD) every day at 18:00 WIB
 //
 // Limited to data for the last 2 years
-// Initial Data: 2016-01-01 [ENTERPRISE]
+// Initial Data: 2010-01-01 [ENTERPRISE]
 //
 // Path parameters:
 //   - broker: Kode broker anggota bursa (2 huruf), mis. `AK`. Dapat berisi beberapa kode yang dipisahkan koma, mis. `AK,BK,YP`. Daftar broker tersedia di `/analysis/list/broker`. Kode yang tidak terdiri dari 2 karakter akan diabaikan. Required.
@@ -1475,7 +1481,7 @@ func (s *AnalysisService) GetBrokerStalker(ctx context.Context, broker string, s
 // Update: End of Day (EOD) every day at 18:00 WIB
 //
 // Limited to data for the last 2 years
-// Initial Data: 2016-01-01 [ENTERPRISE]
+// Initial Data: 2010-01-01 [ENTERPRISE]
 //
 // Path parameters:
 //   - code: Kode broker anggota bursa (2 huruf), mis. `AK`. Dapat berisi beberapa kode yang dipisahkan koma, mis. `AK,BK,YP`. Daftar broker tersedia di `/analysis/list/broker`. Kode yang tidak terdiri dari 2 karakter akan diabaikan. Required.
@@ -1500,7 +1506,7 @@ func (s *AnalysisService) GetBrokerStalkerList(ctx context.Context, code string,
 // Update: End of Day (EOD) every day at 18:00 WIB
 //
 // Limited to data for the last 2 years
-// Initial Data: 2016-01-01 [ENTERPRISE]
+// Initial Data: 2010-01-01 [ENTERPRISE]
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
@@ -1525,7 +1531,7 @@ func (s *AnalysisService) GetSummaryStockChart(ctx context.Context, code string,
 // Update: End of Day (EOD) every day at 18:00 WIB
 //
 // Limited to data for the last 2 years
-// Initial Data: 2016-01-01 [ENTERPRISE]
+// Initial Data: 2010-01-01 [ENTERPRISE]
 //
 // Path parameters:
 //   - code: Kode broker anggota bursa (2 huruf), mis. `AK`. Dapat berisi beberapa kode yang dipisahkan koma, mis. `AK,BK,YP`. Daftar broker tersedia di `/analysis/list/broker`. Kode yang tidak terdiri dari 2 karakter akan diabaikan. Required.
@@ -1562,7 +1568,7 @@ func (s *AnalysisService) GetSummaryBrokerChart(ctx context.Context, code string
 // Update: End of Day (EOD) every day at 18:00 WIB
 //
 // Limited to data for the last 2 years
-// Initial Data: 2016-01-01 [ENTERPRISE]
+// Initial Data: 2010-01-01 [ENTERPRISE]
 //
 // Path parameters:
 //   - code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. Required.
@@ -1596,7 +1602,7 @@ func (s *AnalysisService) GetInventoryStockChart(ctx context.Context, code strin
 // Update: End of Day (EOD) every day at 18:00 WIB
 //
 // Limited to data for the last 2 years
-// Initial Data: 2016-01-01 [ENTERPRISE]
+// Initial Data: 2010-01-01 [ENTERPRISE]
 //
 // Path parameters:
 //   - code: Kode broker anggota bursa (2 huruf), mis. `AK`. Dapat berisi beberapa kode yang dipisahkan koma, mis. `AK,BK,YP`. Daftar broker tersedia di `/analysis/list/broker`. Setiap kode wajib 2 karakter. Required.
@@ -1993,7 +1999,7 @@ func (s *AnalysisService) GetInsiderChart(ctx context.Context, code string, para
 // Income statement (IS) and cash flow (CF) periods are cumulative from the start of the fiscal year (year to date), as officially filed with IDX: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. Balance sheet (BS) values are balances at period end.
 //
 // Response:
-// - columns: List of report periods from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+// - columns: List of report periods from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
 //   - label: Period label, e.g. "Q2 2025" or "FY 2024"
 //   - year: Fiscal year
 //   - period: Period code (FY, Q1, Q2, Q3, Q4)
@@ -2036,7 +2042,7 @@ func (s *AnalysisService) GetFinancialStatement(ctx context.Context, code string
 // Response:
 // - account_id: Charted account ID (matches the `account` parameter); null if the account is not found
 // - name: Financial statement account name; null if the account is not found
-// - points: Data points per period from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+// - points: Data points per period from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
 //   - date: Report period end date (YYYY-MM-DD format)
 //   - label: Period label, e.g. "Q2 2025" or "FY 2024"
 //   - amount: Account value for that period including rolled-up sub-accounts (Rupiah; 0 if no data)
@@ -2064,7 +2070,7 @@ func (s *AnalysisService) GetFinancialStatementChart(ctx context.Context, code s
 // The source is the issuer's official IDX financial report, which is cumulative from the start of the fiscal year (year to date): Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months. Statistics ending in (Quarter) use a single quarter: income statement and cash flow items = the cumulative report less the previous quarter's cumulative report, balance sheet items = period-end balances. (TTM) = trailing 12 months, (Annualised) = year to date annualised.
 //
 // Response:
-// - columns: List of report periods from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+// - columns: List of report periods from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
 //   - label: Period label, e.g. "Q2 2025" or "FY 2024"
 //   - year: Fiscal year
 //   - period: Period code (FY, Q1, Q2, Q3, Q4)
@@ -2201,6 +2207,8 @@ func (s *AnalysisService) GetFlowOfFunds(ctx context.Context, code string, param
 //   - type: Corporate action type (IPO, PUBLIC_EXPOSE, RUPS_SCHEDULE, RUPS_RESULT, DIVIDEND, RIGHT, WARRANT, BONUS, SPLIT, REVERSE, CONVERTION)
 //   - payload: Type-specific details as published by the exchange (keys vary per type, e.g. ExDate, DistDate, TradingPeriodStart; values are strings)
 //
+// # Limited to data for the last 2 years
+//
 // HTTP: GET /analysis/calendar (cache: default TTL).
 func (s *AnalysisService) GetCalendar(ctx context.Context, params *CalendarParams) (*CalendarResponse, error) {
 	var out *CalendarResponse
@@ -2222,6 +2230,8 @@ func (s *AnalysisService) GetCalendar(ctx context.Context, params *CalendarParam
 //   - content: News body as plain text (HTML-converted, paragraphs separated by a blank line)
 //
 // Update: Follows the latest news posts
+//
+// # Limited to data for the last 2 years
 //
 // HTTP: GET /analysis/news (cache: default TTL).
 func (s *AnalysisService) GetNews(ctx context.Context, params *NewsParams) (*NewsResponse, error) {
@@ -2251,6 +2261,8 @@ func (s *AnalysisService) GetNews(ctx context.Context, params *NewsParams) (*New
 //   - name: Attachment file name
 //
 // Update: Follows the latest report posts
+//
+// # Limited to data for the last 2 years
 //
 // HTTP: GET /analysis/disclosure (cache: default TTL).
 func (s *AnalysisService) GetDisclosure(ctx context.Context, params *DisclosureParams) (*DisclosureResponse, error) {

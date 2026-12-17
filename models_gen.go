@@ -2246,7 +2246,7 @@ type InsiderChartItem struct {
 type FinancialStatementResponse struct {
 	// Hierarchical statement accounts (BS/IS/CF per `statement`) ordered by display_order; accounts whose values are all 0 are omitted; null when no account has a value
 	Rows []FinancialStatementRows `json:"rows"`
-	// Report periods, latest first, at most `limit` (default 8); null when the company has no report for the selection
+	// Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection
 	Columns []FinancialStatementColumns `json:"columns"`
 }
 
@@ -2294,7 +2294,7 @@ type FinancialStatementColumns struct {
 type FinancialStatementChartResponse struct {
 	// Account name; null when `account` is not found in the statement
 	Name *string `json:"name"`
-	// Data points per period, latest first, at most `limit` (default 8); null when the company has no report for the selection
+	// Data points per period, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection
 	Points []FinancialStatementChartPoints `json:"points"`
 	// Charted account ID (echoes `account`); null when not found
 	AccountID *string `json:"account_id"`
@@ -2314,7 +2314,7 @@ type FinancialStatementChartPoints struct {
 type KeystatResponse struct {
 	// Key statistics ordered by name (A-Z); statistics whose values are all 0 are omitted; null when none has a value
 	Rows []KeystatRows `json:"rows"`
-	// Report periods, latest first, at most `limit` (default 8); null when the company has no data for the selection
+	// Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no data for the selection
 	Columns []KeystatColumns `json:"columns"`
 }
 

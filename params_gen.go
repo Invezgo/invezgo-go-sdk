@@ -648,7 +648,6 @@ const (
 	FinancialStatementTypeQ1 FinancialStatementType = "Q1"
 	FinancialStatementTypeQ2 FinancialStatementType = "Q2"
 	FinancialStatementTypeQ3 FinancialStatementType = "Q3"
-	FinancialStatementTypeQ4 FinancialStatementType = "Q4"
 )
 
 // FinancialStatementChartStatement is the allowed value set of the `statement` parameter of Analysis.GetFinancialStatementChart.
@@ -671,7 +670,6 @@ const (
 	FinancialStatementChartTypeQ1 FinancialStatementChartType = "Q1"
 	FinancialStatementChartTypeQ2 FinancialStatementChartType = "Q2"
 	FinancialStatementChartTypeQ3 FinancialStatementChartType = "Q3"
-	FinancialStatementChartTypeQ4 FinancialStatementChartType = "Q4"
 )
 
 // KeystatType is the allowed value set of the `type` parameter of Analysis.GetKeystat.
@@ -684,7 +682,6 @@ const (
 	KeystatTypeQ1 KeystatType = "Q1"
 	KeystatTypeQ2 KeystatType = "Q2"
 	KeystatTypeQ3 KeystatType = "Q3"
-	KeystatTypeQ4 KeystatType = "Q4"
 )
 
 // KeystatChartType is the allowed value set of the `type` parameter of Analysis.GetKeystatChart.
@@ -697,7 +694,6 @@ const (
 	KeystatChartTypeQ1 KeystatChartType = "Q1"
 	KeystatChartTypeQ2 KeystatChartType = "Q2"
 	KeystatChartTypeQ3 KeystatChartType = "Q3"
-	KeystatChartTypeQ4 KeystatChartType = "Q4"
 )
 
 // FlowOfFundsType is the allowed value set of the `type` parameter of Analysis.GetFlowOfFunds.
@@ -710,7 +706,6 @@ const (
 	FlowOfFundsTypeQ1 FlowOfFundsType = "Q1"
 	FlowOfFundsTypeQ2 FlowOfFundsType = "Q2"
 	FlowOfFundsTypeQ3 FlowOfFundsType = "Q3"
-	FlowOfFundsTypeQ4 FlowOfFundsType = "Q4"
 )
 
 // CalendarType is the allowed value set of the `type` parameter of Analysis.GetCalendar.
@@ -1016,7 +1011,7 @@ type StockRunningTradeParams struct {
 	Date string
 	// Nomor halaman, dimulai dari 1. Default: 1. Range: 1..-.
 	Page *int64
-	// Jumlah transaksi per halaman. Default: 50. Range: 1..500.
+	// Jumlah transaksi per halaman. Default: 50. Range: 1..1000.
 	Limit *int64
 	// Sisi transaksi: `BUY` = match di harga offer (inisiatif beli), `SELL` = match di harga bid (inisiatif jual), `ALL` = seluruh transaksi. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. One of: ALL, BUY, SELL. Default: ALL.
 	Type *StockRunningTradeType
@@ -1423,7 +1418,7 @@ func (p *ShareholderRelationParams) values() url.Values {
 
 // ShareholderKSEIParams holds the query parameters of Analysis.GetShareholderKSEI. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type ShareholderKSEIParams struct {
-	// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. Range: 1..36. Required.
+	// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. Range: 1..24. Required.
 	Range int64
 }
 
@@ -1438,7 +1433,7 @@ func (p *ShareholderKSEIParams) values() url.Values {
 
 // ShareholderClassificationParams holds the query parameters of Analysis.GetShareholderClassification. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type ShareholderClassificationParams struct {
-	// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. Range: 1..36. Required.
+	// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. Range: 1..24. Required.
 	Range int64
 }
 
@@ -1453,7 +1448,7 @@ func (p *ShareholderClassificationParams) values() url.Values {
 
 // FreeFloatParams holds the query parameters of Analysis.GetFreeFloat. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type FreeFloatParams struct {
-	// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. Range: 1..36. Required.
+	// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. Range: 1..24. Required.
 	Range int64
 }
 
@@ -1960,7 +1955,7 @@ func (p *TimeTableParams) values() url.Values {
 
 // PriceSeasonalityParams holds the query parameters of Analysis.GetPriceSeasonality. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type PriceSeasonalityParams struct {
-	// Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `3` untuk 3 tahun terakhir. Nilai efektif maksimal 20. Range: 1..120. Required.
+	// Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `2` untuk 2 tahun terakhir. Nilai efektif maksimal 2 (nilai lebih besar dibatasi ke 2). Range: 1..120. Required.
 	Range int64
 }
 
@@ -2196,9 +2191,9 @@ func (p *InsiderChartParams) values() url.Values {
 type FinancialStatementParams struct {
 	// Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). One of: BS, IS, CF. Required.
 	Statement FinancialStatementStatement
-	// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. One of: FY, Q, Q1, Q2, Q3, Q4. Required.
+	// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. One of: FY, Q, Q1, Q2, Q3. Required.
 	Type FinancialStatementType
-	// Jumlah periode laporan terakhir yang ditampilkan. Default: 8. Range: 1..8.
+	// Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). Range: 1..8.
 	Limit *int64
 }
 
@@ -2220,9 +2215,9 @@ func (p *FinancialStatementParams) values() url.Values {
 type FinancialStatementChartParams struct {
 	// Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). One of: BS, IS, CF. Required.
 	Statement FinancialStatementChartStatement
-	// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. One of: FY, Q, Q1, Q2, Q3, Q4. Required.
+	// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. One of: FY, Q, Q1, Q2, Q3. Required.
 	Type FinancialStatementChartType
-	// Jumlah periode laporan terakhir yang ditampilkan. Default: 8. Range: 1..8.
+	// Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). Range: 1..8.
 	Limit *int64
 	// ID akun laporan keuangan (string 32 karakter) yang akan ditampilkan sebagai grafik. Gunakan nilai `rows[].id` dari response `/analysis/financial-statement/{code}` dengan `statement` yang sama; ID yang tidak ditemukan menghasilkan `account_id`/`name` null dengan `amount` 0. Required.
 	Account string
@@ -2245,9 +2240,9 @@ func (p *FinancialStatementChartParams) values() url.Values {
 
 // KeystatParams holds the query parameters of Analysis.GetKeystat. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type KeystatParams struct {
-	// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. One of: FY, Q, Q1, Q2, Q3, Q4. Required.
+	// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. One of: FY, Q, Q1, Q2, Q3. Required.
 	Type KeystatType
-	// Jumlah periode terakhir yang ditampilkan. Default: 8. Range: 1..8.
+	// Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). Range: 1..8.
 	Limit *int64
 }
 
@@ -2266,9 +2261,9 @@ func (p *KeystatParams) values() url.Values {
 
 // KeystatChartParams holds the query parameters of Analysis.GetKeystatChart. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type KeystatChartParams struct {
-	// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. One of: FY, Q, Q1, Q2, Q3, Q4. Required.
+	// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. One of: FY, Q, Q1, Q2, Q3. Required.
 	Type KeystatChartType
-	// Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `type=FY`. Default: 8. Range: 1..8.
+	// Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). Range: 1..8.
 	Limit *int64
 	// Nama rasio atau statistik kunci yang akan ditampilkan sebagai grafik, mis. `ROE`, `PER`, atau `PBV`. Gunakan nama yang sama persis dengan response `/analysis/keystat/{code}`. Required.
 	Name string
@@ -2290,9 +2285,9 @@ func (p *KeystatChartParams) values() url.Values {
 
 // FlowOfFundsParams holds the query parameters of Analysis.GetFlowOfFunds. Pointer fields are optional; use invezgo.Ptr(v) to set them.
 type FlowOfFundsParams struct {
-	// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. One of: FY, Q, Q1, Q2, Q3, Q4. Required.
+	// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. One of: FY, Q, Q1, Q2, Q3. Required.
 	Type FlowOfFundsType
-	// Jumlah periode terakhir yang ditampilkan. Default: 8. Range: 1..8.
+	// Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). Range: 1..8.
 	Limit *int64
 }
 
@@ -2737,6 +2732,10 @@ type NewsParams struct {
 	Limit *int64
 	// Filter kode saham, mis. `BBCA` (opsional).
 	Code *string
+	// Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`.
+	From *string
+	// Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir.
+	To *string
 }
 
 func (p *NewsParams) values() url.Values {
@@ -2756,6 +2755,14 @@ func (p *NewsParams) values() url.Values {
 		x := *p.Code
 		v.Set("code", x)
 	}
+	if p.From != nil {
+		x := *p.From
+		v.Set("from", x)
+	}
+	if p.To != nil {
+		x := *p.To
+		v.Set("to", x)
+	}
 	return v
 }
 
@@ -2769,6 +2776,10 @@ type DisclosureParams struct {
 	Code *string
 	// Filter tipe laporan (opsional, huruf besar/kecil bebas). One of: shareholder, financial, rups, volatility_explanation, press_release, public_expose, right_issue, dividen, ad_publication, use_of_proceeds, exchange_clarification, trading_suspension, operational_report, annual_report, financial_info, rating, structured_warrant, bond, management, buyback, ownership, capital_action, public_offering, material_transaction, agreement, corporate_group, articles_identity, legal, material_info, other.
 	Type *DisclosureType
+	// Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`.
+	From *string
+	// Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir.
+	To *string
 }
 
 func (p *DisclosureParams) values() url.Values {
@@ -2791,6 +2802,14 @@ func (p *DisclosureParams) values() url.Values {
 	if p.Type != nil {
 		x := *p.Type
 		v.Set("type", string(x))
+	}
+	if p.From != nil {
+		x := *p.From
+		v.Set("from", x)
+	}
+	if p.To != nil {
+		x := *p.To
+		v.Set("to", x)
 	}
 	return v
 }
